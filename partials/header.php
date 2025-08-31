@@ -8,7 +8,7 @@
       </div>
 
       <div class="col-md-6 d-flex justify-content-end">
-        <button class="btn btn-secondary">Reset</button>
+        <button class="btn btn-secondary" id="toggle-size">Toggle</button>
       </div>
 
     </div>

@@ -1,4 +1,4 @@
-<div class="col-md-8" id="resultsCol">
+<div class="col-md-4" id="resultsCol">
   <div class="section left-section bg-light">
   
   <!-- Browse by Brand / Family -->
@@ -13,9 +13,9 @@
               </select>
             </div>
             <div class="col-md-4">
-              <label for="familySelect" class="form-label fw-semibold">Family</label>
+              <label for="familySelect" class="form-label fw-semibold">Model</label>
               <select id="familySelect" class="form-select" disabled>
-                <option value="">Select a family…</option>
+                <option value="">Select a model…</option>
               </select>
             </div>
             <div class="col-md-4">
@@ -34,7 +34,7 @@
           <div class="row g-3">
             <div class="col-md-6">
               <label for="refQuery" class="form-label fw-semibold">Reference number</label>
-              <input id="refQuery" type="text" class="form-control" placeholder="e.g., 1266 or 311.30" autocomplete="off" />
+              <input id="refQuery" type="text" class="form-control" placeholder="e.g., 1266 or 311.30" autocomplete="off" value="114300" />
               <div id="status" class="form-text mt-2" aria-live="polite"></div>
             </div>
           </div>
@@ -43,7 +43,7 @@
     </section>
 
 
-    <?php include __DIR__ . '/chatgpt-search-element.php'; ?>
+    <?php /* include __DIR__ . '/chatgpt-search-element.php'; */ ?>
 
     <!-- Results -->
     <section id="results" class="row g-3">

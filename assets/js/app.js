@@ -23,6 +23,7 @@
 
   const resultsCol = document.getElementById('resultsCol');
   const formCol    = document.getElementById('formCol');
+  const toggleBtn  = document.getElementById('toggle-size');
 
   function widenFormLayout() {
     // Only adjust on md+ (Bootstrap breakpoint parity); on mobile it stays stacked
@@ -44,6 +45,49 @@
       formCol.classList.add('col-md-4');
     }
   }
+
+  function isMdUp() {
+    return window.matchMedia('(min-width: 768px)').matches;
+  }
+
+  function isWidened() {
+    // Widened = results 4 / form 8 (your widenFormLayout state)
+    return resultsCol.classList.contains('col-md-4') &&
+           formCol.classList.contains('col-md-8');
+  }
+
+  function updateToggleButton() {
+    if (!isMdUp()) {
+      toggleBtn.disabled = true;
+      toggleBtn.textContent = '«';
+      toggleBtn.setAttribute('aria-pressed', 'false');
+      toggleBtn.setAttribute('aria-label', 'Expand form width');
+      return;
+    }
+    toggleBtn.disabled = false;
+    const widened = isWidened();
+    toggleBtn.textContent = widened ? '«' : '»';
+    toggleBtn.setAttribute('aria-pressed', widened ? 'true' : 'false');
+    toggleBtn.setAttribute(
+      'aria-label',
+      widened ? 'Collapse form width' : 'Expand form width'
+    );
+  }
+
+  // Wire the click: toggle layouts and glyph
+  toggleBtn.addEventListener('click', () => {
+    if (!isMdUp()) return; // respect your breakpoint rule
+    if (isWidened()) {
+      resetLayout();
+    } else {
+      widenFormLayout();
+    }
+    updateToggleButton();
+  });
+
+  // Keep button state in sync on load and resize
+  window.addEventListener('resize', updateToggleButton);
+  document.addEventListener('DOMContentLoaded', updateToggleButton);
 
   // ---------- Init: load brands ----------
   init();
@@ -386,7 +430,7 @@
       detailsModal.hide();
       widenFormLayout();
       setTimeout(() => {
-        document.getElementById('f_title')?.focus(); // pick your preferred first field
+        document.getElementById('f_sku')?.focus(); // pick your preferred first field
       }, 0);
     };
 
